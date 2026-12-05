@@ -1,4 +1,4 @@
-package cl.duoc.powerfit_examen.controller;
+package cl.duoc.gimnasio_powerfit.controller;
 
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;

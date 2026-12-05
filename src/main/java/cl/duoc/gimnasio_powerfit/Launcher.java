@@ -1,4 +1,4 @@
-package cl.duoc.powerfit_examen;
+package cl.duoc.gimnasio_powerfit;
 
 import javafx.application.Application;
 

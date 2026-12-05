@@ -1,4 +1,4 @@
-module cl.duoc.powerfit_examen {
+module cl.duoc.gimnasio_powerfit {
     requires javafx.controls;
     requires javafx.fxml;
 
@@ -6,8 +6,8 @@ module cl.duoc.powerfit_examen {
     requires com.dlsc.formsfx;
     requires net.synedra.validatorfx;
 
-    opens cl.duoc.powerfit_examen to javafx.fxml;
-    exports cl.duoc.powerfit_examen;
-    exports cl.duoc.powerfit_examen.controller;
-    opens cl.duoc.powerfit_examen.controller to javafx.fxml;
+    opens cl.duoc.gimnasio_powerfit to javafx.fxml;
+    exports cl.duoc.gimnasio_powerfit;
+    exports cl.duoc.gimnasio_powerfit.controller;
+    opens cl.duoc.gimnasio_powerfit.controller to javafx.fxml;
 }

@@ -1,4 +1,4 @@
-package cl.duoc.powerfit_examen.model;
+package cl.duoc.gimnasio_powerfit.model;
 
 public abstract class EquipoGimnasio {
 }
