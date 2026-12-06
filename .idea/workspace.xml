@@ -1,0 +1,181 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="SELECTIVE" />
+  </component>
+  <component name="ChangeListManager">
+    <list default="true" id="67ac0640-0c0d-4bd7-bc7d-490ae2c55ee8" name="Changes" comment="first commit">
+      <change beforePath="$PROJECT_DIR$/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/pom.xml" afterDir="false" />
+    </list>
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="FileTemplateManagerImpl">
+    <option name="RECENT_TEMPLATES">
+      <list>
+        <option value="Class" />
+      </list>
+    </option>
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_BRANCH_BY_REPOSITORY">
+      <map>
+        <entry key="$PROJECT_DIR$" value="master" />
+      </map>
+    </option>
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+  </component>
+  <component name="GitHubPullRequestSearchHistory">{
+  &quot;lastFilter&quot;: {
+    &quot;state&quot;: &quot;OPEN&quot;,
+    &quot;assignee&quot;: &quot;RafaelGarcesDuocUC&quot;
+  }
+}</component>
+  <component name="GithubPullRequestsUISettings">{
+  &quot;selectedUrlAndAccountId&quot;: {
+    &quot;url&quot;: &quot;https://github.com/EduardoAlvaa/PowerFit.git&quot;,
+    &quot;accountId&quot;: &quot;76aa9630-0a08-4ef9-9d9f-fcb5daa891dc&quot;
+  }
+}</component>
+  <component name="MavenImportPreferences">
+    <option name="generalSettings">
+      <MavenGeneralSettings>
+        <option name="mavenHomeTypeForPersistence" value="WRAPPER" />
+      </MavenGeneralSettings>
+    </option>
+  </component>
+  <component name="NextEditCompletionFeaturesState">
+    <decayedCancelled>
+      <entry key="MS100" value="1.0" />
+      <entry key="MS500" value="1.0" />
+      <entry key="S2" value="1.0000000033269187" />
+      <entry key="S5" value="1.0007904726129286" />
+      <entry key="S10" value="1.0540232153558229" />
+      <entry key="S30" value="2.311243051943608" />
+      <entry key="S60" value="4.387850415284705" />
+      <entry key="M2" value="6.6953447689417125" />
+      <entry key="M5" value="8.934900173194794" />
+      <entry key="M10" value="9.89789389496119" />
+      <entry key="M15" value="10.248705220153255" />
+      <entry key="M30" value="10.615777461635862" />
+      <entry key="H1" value="10.80568720366276" />
+      <entry key="H2" value="10.902285806946972" />
+      <entry key="H4" value="10.951002515576223" />
+      <entry key="D1" value="10.991814173972296" />
+      <entry key="W1" value="10.998830115754087" />
+    </decayedCancelled>
+    <decayedSelected>
+      <entry key="MS100" value="1.0414731521718045E-186" />
+      <entry key="MS500" value="6.361061812478041E-38" />
+      <entry key="S2" value="5.022065862062202E-10" />
+      <entry key="S5" value="1.9071959511775654E-4" />
+      <entry key="S10" value="0.01394583128022256" />
+      <entry key="S30" value="0.2913890365377071" />
+      <entry key="S60" value="0.7166891595709286" />
+      <entry key="M2" value="1.176181943208417" />
+      <entry key="M5" value="1.6102633940335949" />
+      <entry key="M10" value="1.793256730634905" />
+      <entry key="M15" value="1.859374603563955" />
+      <entry key="M30" value="1.9282472697296893" />
+      <entry key="H1" value="1.9637555662943422" />
+      <entry key="H2" value="1.9817847376715894" />
+      <entry key="H4" value="1.9908689776040407" />
+      <entry key="D1" value="1.9984749030675166" />
+      <entry key="W1" value="1.9997820490312217" />
+    </decayedSelected>
+    <decayedShown>
+      <entry key="MS100" value="7.909007509369286E-7" />
+      <entry key="MS500" value="0.06020386837625923" />
+      <entry key="S2" value="0.4953430822013923" />
+      <entry key="S5" value="0.7559230344631569" />
+      <entry key="S10" value="0.9328710376767971" />
+      <entry key="S30" value="2.501647006042542" />
+      <entry key="S60" value="5.000243586405765" />
+      <entry key="M2" value="7.78850069139794" />
+      <entry key="M5" value="10.500039044497345" />
+      <entry key="M10" value="11.666056728452787" />
+      <entry key="M15" value="12.090739207274368" />
+      <entry key="M30" value="12.535035612213273" />
+      <entry key="H1" value="12.76486595023146" />
+      <entry key="H2" value="12.881761241479865" />
+      <entry key="H4" value="12.940711576714515" />
+      <entry key="D1" value="12.99009502283853" />
+      <entry key="W1" value="12.998584424715157" />
+    </decayedShown>
+  </component>
+  <component name="ProjectColorInfo">{
+  &quot;associatedIndex&quot;: 5,
+  &quot;fromUser&quot;: false
+}</component>
+  <component name="ProjectId" id="3MylEtN4W4ilEWXNqSq9Y9PXERO" />
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;Application.Launcher.executor&quot;: &quot;Run&quot;,
+    &quot;Maven.PowerFit_Examen [org.openjfx:javafx-maven-plugin:0.0.8:run].executor&quot;: &quot;Run&quot;,
+    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
+    &quot;codeWithMe.voiceChat.enabledByDefault&quot;: &quot;false&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;11-configurar-pomxml&quot;,
+    &quot;ignore.virus.scanning.warn.message&quot;: &quot;true&quot;,
+    &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
+    &quot;last_opened_file_path&quot;: &quot;C:/Users/garce/OneDrive/Escritorio/Universidad/Desarrollo Orientado a Objetos/Gimnasio_PowerFit&quot;,
+    &quot;node.js.detected.package.jshint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.jshint&quot;: &quot;&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;project.structure.last.edited&quot;: &quot;SDKs&quot;,
+    &quot;project.structure.proportion&quot;: &quot;0.0&quot;,
+    &quot;project.structure.side.proportion&quot;: &quot;0.2&quot;,
+    &quot;settings.editor.selected.configurable&quot;: &quot;org.jetbrains.plugins.github.ui.GithubSettingsConfigurable&quot;
+  }
+}</component>
+  <component name="RunManager">
+    <configuration default="true" type="JetRunConfigurationType">
+      <module name="PowerFit_Examen" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration default="true" type="KotlinStandaloneScriptRunConfigurationType">
+      <module name="PowerFit_Examen" />
+      <option name="filePath" />
+      <method v="2" />
+    </configuration>
+  </component>
+  <component name="SharedIndexes">
+    <attachedChunks>
+      <set>
+        <option value="bundled-jdk-30f59d01ecdd-a9fadf26ba24-intellij.indexing.shared.core-IU-262.13037.15" />
+        <option value="bundled-js-predefined-d6986cc7102b-4abd2a77f808-JavaScript-IU-262.13037.15" />
+      </set>
+    </attachedChunks>
+  </component>
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="67ac0640-0c0d-4bd7-bc7d-490ae2c55ee8" name="Changes" comment="" />
+      <created>1796330596137</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1796330596137</updated>
+    </task>
+    <servers />
+  </component>
+  <component name="TypeScriptGeneratedFilesManager">
+    <option name="version" value="3" />
+  </component>
+  <component name="VcsManagerConfiguration">
+    <MESSAGE value="first commit" />
+    <option name="LAST_COMMIT_MESSAGE" value="first commit" />
+  </component>
+  <component name="XSLT-Support.FileAssociations.UIState">
+    <expand />
+    <select />
+  </component>
+</project>
