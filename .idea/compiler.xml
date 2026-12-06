@@ -10,7 +10,6 @@
     </annotationProcessing>
     <bytecodeTargetLevel>
       <module name="Gimnasio_PowerFit" target="26" />
-      <module name="PowerFit_Examen" target="26" />
     </bytecodeTargetLevel>
   </component>
 </project>
