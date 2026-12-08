@@ -1,16 +1,163 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <?import javafx.geometry.Insets?>
-<?import javafx.scene.control.Label?>
-<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
 
-<?import javafx.scene.control.Button?>
-<VBox alignment="CENTER" spacing="20.0" xmlns:fx="http://javafx.com/fxml"
-      fx:controller="cl.duoc.gimnasio_powerfit.controller.MainController">
-    <padding>
-        <Insets bottom="20.0" left="20.0" right="20.0" top="20.0"/>
-    </padding>
+<BorderPane xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="cl.duoc.gimnasio_powerfit.controller.MainController"
+            prefWidth="1150.0" prefHeight="720.0">
 
-    <Label fx:id="welcomeText"/>
-    <Button text="Hello!" onAction="#onHelloButtonClick"/>
-</VBox>
+    <!-- ENCABEZADO + REGLA DE INTERFAZ I4 (INDICADORES PERMANENTES) -->
+    <top>
+        <VBox spacing="10" style="-fx-background-color: #1e293b; -fx-padding: 15;">
+            <HBox alignment="CENTER_LEFT" spacing="20">
+                <Label text="GIMNASIO POWERFIT — Gestión de Equipos"
+                       style="-fx-text-fill: white; -fx-font-size: 20px; -fx-font-weight: bold;"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <!-- Indicadores permanentes I4 -->
+                <HBox spacing="15" alignment="CENTER_RIGHT"
+                      style="-fx-background-color: #0f172a; -fx-padding: 10 18; -fx-background-radius: 8; -fx-border-color: #38bdf8; -fx-border-radius: 8;">
+                    <Label fx:id="lblTotalEquipos" text="Equipos registrados: 0"
+                           style="-fx-text-fill: #38bdf8; -fx-font-size: 15px; -fx-font-weight: bold;"/>
+                    <Separator orientation="VERTICAL"/>
+                    <Label fx:id="lblCostoTotalMantenimiento" text="Costo total mantenimiento: $0"
+                           style="-fx-text-fill: #4ade80; -fx-font-size: 15px; -fx-font-weight: bold;"/>
+                </HBox>
+            </HBox>
+        </VBox>
+    </top>
+
+    <!-- PANEL IZQUIERDO: FORMULARIO DE EQUIPO Y ENCARGADO -->
+    <left>
+        <ScrollPane fitToWidth="true" prefWidth="370.0">
+            <VBox spacing="12" style="-fx-padding: 15;">
+                <Label text="Registro / Edición de Equipo" style="-fx-font-size: 16px; -fx-font-weight: bold;"/>
+
+                <GridPane hgap="8" vgap="8">
+                    <columnConstraints>
+                        <ColumnConstraints prefWidth="130"/>
+                        <ColumnConstraints prefWidth="200"/>
+                    </columnConstraints>
+
+                    <Label text="Código (GYM00000):" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                    <TextField fx:id="txtCodigo" promptText="Ej: GYM12345" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+                    <Label text="Tipo de Equipo:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                    <ComboBox fx:id="cbCategoria" prefWidth="200" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+                    <Label text="Marca:" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                    <TextField fx:id="txtMarca" promptText="Ej: Technogym" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+                    <Label text="Modelo:" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+                    <TextField fx:id="txtModelo" promptText="Ej: Run Race 1400" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+
+                    <Label text="Fecha Adquisición:" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+                    <DatePicker fx:id="dpFecha" prefWidth="200" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+
+                    <Label text="Peso Equipo (kg):" GridPane.rowIndex="5" GridPane.columnIndex="0"/>
+                    <TextField fx:id="txtPesoEquipo" promptText="1 a 1000 kg" GridPane.rowIndex="5" GridPane.columnIndex="1"/>
+
+                    <Label text="Estado (C6):" GridPane.rowIndex="6" GridPane.columnIndex="0"/>
+                    <ComboBox fx:id="cbEstado" prefWidth="200" GridPane.rowIndex="6" GridPane.columnIndex="1"/>
+
+                    <Label text="Encargado (C4):" GridPane.rowIndex="7" GridPane.columnIndex="0"/>
+                    <ComboBox fx:id="cbEncargado" prefWidth="200" GridPane.rowIndex="7" GridPane.columnIndex="1"/>
+                </GridPane>
+
+                <Separator/>
+
+                <!-- CAMPOS DINÁMICOS POR SUBTIPO -->
+                <!-- 1. Cardiovascular -->
+                <VBox fx:id="boxCardio" spacing="8">
+                    <Label text="Datos Cardiovascular" style="-fx-font-weight: bold; -fx-text-fill: #0284c7;"/>
+                    <HBox spacing="8" alignment="CENTER_LEFT">
+                        <Label text="Tipo Cardio:" prefWidth="130"/>
+                        <ComboBox fx:id="cbTipoCardio" prefWidth="200"/>
+                    </HBox>
+                    <HBox spacing="8" alignment="CENTER_LEFT">
+                        <Label text="Vel. Máx (1-25 km/h):" prefWidth="130"/>
+                        <TextField fx:id="txtVelocidadMax" prefWidth="200" promptText="Ej: 20"/>
+                    </HBox>
+                </VBox>
+
+                <!-- 2. Musculación -->
+                <VBox fx:id="boxMusculacion" spacing="8" visible="false" managed="false">
+                    <Label text="Datos Musculación" style="-fx-font-weight: bold; -fx-text-fill: #0284c7;"/>
+                    <HBox spacing="8" alignment="CENTER_LEFT">
+                        <Label text="Resistencia:" prefWidth="130"/>
+                        <ComboBox fx:id="cbTipoResistencia" prefWidth="200"/>
+                    </HBox>
+                    <HBox spacing="8" alignment="CENTER_LEFT">
+                        <Label text="Carga Máx (10-500 kg):" prefWidth="130"/>
+                        <TextField fx:id="txtPesoMaxSoportado" prefWidth="200" promptText="Ej: 180"/>
+                    </HBox>
+                </VBox>
+
+                <!-- 3. Pesas libres -->
+                <VBox fx:id="boxPesasLibres" spacing="8" visible="false" managed="false">
+                    <Label text="Datos Pesas Libres" style="-fx-font-weight: bold; -fx-text-fill: #0284c7;"/>
+                    <HBox spacing="8" alignment="CENTER_LEFT">
+                        <Label text="Tipo Pesa:" prefWidth="130"/>
+                        <ComboBox fx:id="cbTipoPesa" prefWidth="200"/>
+                    </HBox>
+                    <HBox spacing="8" alignment="CENTER_LEFT">
+                        <Label text="Peso Pesa (1-100 kg):" prefWidth="130"/>
+                        <TextField fx:id="txtPesoPesa" prefWidth="200" promptText="Ej: 35"/>
+                    </HBox>
+                </VBox>
+
+                <HBox spacing="8">
+                    <Button text="Registrar" onAction="#handleRegistrarEquipo"
+                            style="-fx-background-color: #16a34a; -fx-text-fill: white; -fx-font-weight: bold;" HBox.hgrow="ALWAYS" maxWidth="Infinity"/>
+                    <Button text="Actualizar" onAction="#handleActualizarEquipo"
+                            style="-fx-background-color: #2563eb; -fx-text-fill: white; -fx-font-weight: bold;" HBox.hgrow="ALWAYS" maxWidth="Infinity"/>
+                    <Button text="Limpiar" onAction="#handleLimpiarFormulario" HBox.hgrow="ALWAYS" maxWidth="Infinity"/>
+                </HBox>
+
+                <Separator/>
+
+                <!-- REGISTRO RÁPIDO DE ENCARGADO (C4) -->
+                <TitledPane text="Nuevo Encargado de Mantenimiento" expanded="false">
+                    <VBox spacing="6">
+                        <TextField fx:id="txtRutEnc" promptText="RUT (ej: 18.123.456-7)"/>
+                        <TextField fx:id="txtNombreEnc" promptText="Nombre completo"/>
+                        <TextField fx:id="txtTelefonoEnc" promptText="Teléfono"/>
+                        <TextField fx:id="txtCorreoEnc" promptText="Correo electrónico"/>
+                        <Button text="Guardar Encargado" onAction="#handleRegistrarEncargado" maxWidth="Infinity"/>
+                    </VBox>
+                </TitledPane>
+            </VBox>
+        </ScrollPane>
+    </left>
+
+    <!-- PANEL CENTRAL: TABLA DE EQUIPOS Y ACCIONES RÁPIDAS -->
+    <center>
+        <VBox spacing="10" style="-fx-padding: 15;">
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <Label text="Inventario de Equipos" style="-fx-font-size: 16px; -fx-font-weight: bold;"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Label text="Cambiar estado seleccionado:"/>
+                <ComboBox fx:id="cbNuevoEstado" prefWidth="170"/>
+                <Button text="Aplicar Estado" onAction="#handleCambiarEstado"
+                        style="-fx-background-color: #d97706; -fx-text-fill: white; -fx-font-weight: bold;"/>
+                <Button text="Eliminar" onAction="#handleEliminarEquipo"
+                        style="-fx-background-color: #dc2626; -fx-text-fill: white; -fx-font-weight: bold;"/>
+            </HBox>
+
+            <TableView fx:id="tablaEquipos" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="colCodigo" text="Código" prefWidth="90"/>
+                    <TableColumn fx:id="colCategoria" text="Tipo" prefWidth="110"/>
+                    <TableColumn fx:id="colMarca" text="Marca" prefWidth="110"/>
+                    <TableColumn fx:id="colModelo" text="Modelo" prefWidth="120"/>
+                    <TableColumn fx:id="colDetalle" text="Detalle Técnico" prefWidth="190"/>
+                    <TableColumn fx:id="colEstado" text="Estado" prefWidth="125"/>
+                    <TableColumn fx:id="colEncargado" text="Encargado" prefWidth="150"/>
+                    <TableColumn fx:id="colCosto" text="Costo Mant. ($)" prefWidth="115"/>
+                </columns>
+            </TableView>
+        </VBox>
+    </center>
+
+</BorderPane>
