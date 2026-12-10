@@ -1,28 +1,22 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.geometry.Insets?>
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 
-<BorderPane xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
-            fx:controller="cl.duoc.gimnasio_powerfit.controller.MainController"
-            prefWidth="1150.0" prefHeight="720.0">
+<BorderPane prefHeight="720.0" prefWidth="1150.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cl.duoc.gimnasio_powerfit.controller.MainController">
 
     <!-- ENCABEZADO + REGLA DE INTERFAZ I4 (INDICADORES PERMANENTES) -->
     <top>
         <VBox spacing="10" style="-fx-background-color: #1e293b; -fx-padding: 15;">
             <HBox alignment="CENTER_LEFT" spacing="20">
-                <Label text="GIMNASIO POWERFIT — Gestión de Equipos"
-                       style="-fx-text-fill: white; -fx-font-size: 20px; -fx-font-weight: bold;"/>
-                <Region HBox.hgrow="ALWAYS"/>
+                <Label style="-fx-text-fill: white; -fx-font-size: 20px; -fx-font-weight: bold;" text="GIMNASIO POWERFIT — Gestión de Equipos" />
+            <Label fx:id="lblMensaje" prefHeight="18.0" prefWidth="192.0" text="Label" />
+                <Region HBox.hgrow="ALWAYS" />
                 <!-- Indicadores permanentes I4 -->
-                <HBox spacing="15" alignment="CENTER_RIGHT"
-                      style="-fx-background-color: #0f172a; -fx-padding: 10 18; -fx-background-radius: 8; -fx-border-color: #38bdf8; -fx-border-radius: 8;">
-                    <Label fx:id="lblTotalEquipos" text="Equipos registrados: 0"
-                           style="-fx-text-fill: #38bdf8; -fx-font-size: 15px; -fx-font-weight: bold;"/>
-                    <Separator orientation="VERTICAL"/>
-                    <Label fx:id="lblCostoTotalMantenimiento" text="Costo total mantenimiento: $0"
-                           style="-fx-text-fill: #4ade80; -fx-font-size: 15px; -fx-font-weight: bold;"/>
+                <HBox alignment="CENTER_RIGHT" spacing="15" style="-fx-background-color: #0f172a; -fx-padding: 10 18; -fx-background-radius: 8; -fx-border-color: #38bdf8; -fx-border-radius: 8;">
+                    <Label fx:id="lblTotalEquipos" style="-fx-text-fill: #38bdf8; -fx-font-size: 15px; -fx-font-weight: bold;" text="Equipos registrados: 0" />
+                    <Separator orientation="VERTICAL" />
+                    <Label fx:id="lblCostoTotalMantenimiento" style="-fx-text-fill: #4ade80; -fx-font-size: 15px; -fx-font-weight: bold;" text="Costo total mantenimiento: $0" />
                 </HBox>
             </HBox>
         </VBox>
@@ -32,99 +26,107 @@
     <left>
         <ScrollPane fitToWidth="true" prefWidth="370.0">
             <VBox spacing="12" style="-fx-padding: 15;">
-                <Label text="Registro / Edición de Equipo" style="-fx-font-size: 16px; -fx-font-weight: bold;"/>
+                <Label style="-fx-font-size: 16px; -fx-font-weight: bold;" text="Registro / Edición de Equipo" />
 
                 <GridPane hgap="8" vgap="8">
                     <columnConstraints>
-                        <ColumnConstraints prefWidth="130"/>
-                        <ColumnConstraints prefWidth="200"/>
+                        <ColumnConstraints prefWidth="130" />
+                        <ColumnConstraints prefWidth="200" />
                     </columnConstraints>
 
-                    <Label text="Código (GYM00000):" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
-                    <TextField fx:id="txtCodigo" promptText="Ej: GYM12345" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+                    <Label text="Código (GYM00000):" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                    <TextField fx:id="txtCodigo" promptText="Ej: GYM12345" GridPane.columnIndex="1" GridPane.rowIndex="0" />
 
-                    <Label text="Tipo de Equipo:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
-                    <ComboBox fx:id="cbCategoria" prefWidth="200" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+                    <Label text="Tipo de Equipo:" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                    <ComboBox fx:id="cbCategoria" prefWidth="200" GridPane.columnIndex="1" GridPane.rowIndex="1" />
 
-                    <Label text="Marca:" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
-                    <TextField fx:id="txtMarca" promptText="Ej: Technogym" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+                    <Label text="Marca:" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+                    <TextField fx:id="txtMarca" promptText="Ej: Technogym" GridPane.columnIndex="1" GridPane.rowIndex="2" />
 
-                    <Label text="Modelo:" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
-                    <TextField fx:id="txtModelo" promptText="Ej: Run Race 1400" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+                    <Label text="Modelo:" GridPane.columnIndex="0" GridPane.rowIndex="3" />
+                    <TextField fx:id="txtModelo" promptText="Ej: Run Race 1400" GridPane.columnIndex="1" GridPane.rowIndex="3" />
 
-                    <Label text="Fecha Adquisición:" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
-                    <DatePicker fx:id="dpFecha" prefWidth="200" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+                    <Label text="Fecha Adquisición:" GridPane.columnIndex="0" GridPane.rowIndex="4" />
+                    <DatePicker fx:id="dpFecha" prefWidth="200" GridPane.columnIndex="1" GridPane.rowIndex="4" />
 
-                    <Label text="Peso Equipo (kg):" GridPane.rowIndex="5" GridPane.columnIndex="0"/>
-                    <TextField fx:id="txtPesoEquipo" promptText="1 a 1000 kg" GridPane.rowIndex="5" GridPane.columnIndex="1"/>
+                    <Label text="Peso Equipo (kg):" GridPane.columnIndex="0" GridPane.rowIndex="5" />
+                    <TextField fx:id="txtPesoEquipo" promptText="1 a 1000 kg" GridPane.columnIndex="1" GridPane.rowIndex="5" />
 
-                    <Label text="Estado (C6):" GridPane.rowIndex="6" GridPane.columnIndex="0"/>
-                    <ComboBox fx:id="cbEstado" prefWidth="200" GridPane.rowIndex="6" GridPane.columnIndex="1"/>
+                    <Label text="Estado (C6):" GridPane.columnIndex="0" GridPane.rowIndex="6" />
+                    <ComboBox fx:id="cbEstado" prefWidth="200" GridPane.columnIndex="1" GridPane.rowIndex="6" />
 
-                    <Label text="Encargado (C4):" GridPane.rowIndex="7" GridPane.columnIndex="0"/>
-                    <ComboBox fx:id="cbEncargado" prefWidth="200" GridPane.rowIndex="7" GridPane.columnIndex="1"/>
+                    <Label text="Encargado (C4):" GridPane.columnIndex="0" GridPane.rowIndex="7" />
+                    <ComboBox fx:id="cbEncargado" prefWidth="200" GridPane.columnIndex="1" GridPane.rowIndex="7" />
+               <rowConstraints>
+                  <RowConstraints />
+                  <RowConstraints />
+                  <RowConstraints />
+                  <RowConstraints />
+                  <RowConstraints />
+                  <RowConstraints />
+                  <RowConstraints />
+                  <RowConstraints />
+               </rowConstraints>
                 </GridPane>
 
-                <Separator/>
+                <Separator />
 
                 <!-- CAMPOS DINÁMICOS POR SUBTIPO -->
                 <!-- 1. Cardiovascular -->
                 <VBox fx:id="boxCardio" spacing="8">
-                    <Label text="Datos Cardiovascular" style="-fx-font-weight: bold; -fx-text-fill: #0284c7;"/>
-                    <HBox spacing="8" alignment="CENTER_LEFT">
-                        <Label text="Tipo Cardio:" prefWidth="130"/>
-                        <ComboBox fx:id="cbTipoCardio" prefWidth="200"/>
+                    <Label style="-fx-font-weight: bold; -fx-text-fill: #0284c7;" text="Datos Cardiovascular" />
+                    <HBox alignment="CENTER_LEFT" spacing="8">
+                        <Label prefWidth="130" text="Tipo Cardio:" />
+                        <ComboBox fx:id="cbTipoCardio" prefWidth="200" />
                     </HBox>
-                    <HBox spacing="8" alignment="CENTER_LEFT">
-                        <Label text="Vel. Máx (1-25 km/h):" prefWidth="130"/>
-                        <TextField fx:id="txtVelocidadMax" prefWidth="200" promptText="Ej: 20"/>
+                    <HBox alignment="CENTER_LEFT" spacing="8">
+                        <Label prefWidth="130" text="Vel. Máx (1-25 km/h):" />
+                        <TextField fx:id="txtVelocidadMax" prefWidth="200" promptText="Ej: 20" />
                     </HBox>
                 </VBox>
 
                 <!-- 2. Musculación -->
-                <VBox fx:id="boxMusculacion" spacing="8" visible="false" managed="false">
-                    <Label text="Datos Musculación" style="-fx-font-weight: bold; -fx-text-fill: #0284c7;"/>
-                    <HBox spacing="8" alignment="CENTER_LEFT">
-                        <Label text="Resistencia:" prefWidth="130"/>
-                        <ComboBox fx:id="cbTipoResistencia" prefWidth="200"/>
+                <VBox fx:id="boxMusculacion" managed="false" spacing="8" visible="false">
+                    <Label style="-fx-font-weight: bold; -fx-text-fill: #0284c7;" text="Datos Musculación" />
+                    <HBox alignment="CENTER_LEFT" spacing="8">
+                        <Label prefWidth="130" text="Resistencia:" />
+                        <ComboBox fx:id="cbTipoResistencia" prefWidth="200" />
                     </HBox>
-                    <HBox spacing="8" alignment="CENTER_LEFT">
-                        <Label text="Carga Máx (10-500 kg):" prefWidth="130"/>
-                        <TextField fx:id="txtPesoMaxSoportado" prefWidth="200" promptText="Ej: 180"/>
+                    <HBox alignment="CENTER_LEFT" spacing="8">
+                        <Label prefWidth="130" text="Carga Máx (10-500 kg):" />
+                        <TextField fx:id="txtPesoMaxSoportado" prefWidth="200" promptText="Ej: 180" />
                     </HBox>
                 </VBox>
 
                 <!-- 3. Pesas libres -->
-                <VBox fx:id="boxPesasLibres" spacing="8" visible="false" managed="false">
-                    <Label text="Datos Pesas Libres" style="-fx-font-weight: bold; -fx-text-fill: #0284c7;"/>
-                    <HBox spacing="8" alignment="CENTER_LEFT">
-                        <Label text="Tipo Pesa:" prefWidth="130"/>
-                        <ComboBox fx:id="cbTipoPesa" prefWidth="200"/>
+                <VBox fx:id="boxPesasLibres" managed="false" spacing="8" visible="false">
+                    <Label style="-fx-font-weight: bold; -fx-text-fill: #0284c7;" text="Datos Pesas Libres" />
+                    <HBox alignment="CENTER_LEFT" spacing="8">
+                        <Label prefWidth="130" text="Tipo Pesa:" />
+                        <ComboBox fx:id="cbTipoPesa" prefWidth="200" />
                     </HBox>
-                    <HBox spacing="8" alignment="CENTER_LEFT">
-                        <Label text="Peso Pesa (1-100 kg):" prefWidth="130"/>
-                        <TextField fx:id="txtPesoPesa" prefWidth="200" promptText="Ej: 35"/>
+                    <HBox alignment="CENTER_LEFT" spacing="8">
+                        <Label prefWidth="130" text="Peso Pesa (1-100 kg):" />
+                        <TextField fx:id="txtPesoPesa" prefWidth="200" promptText="Ej: 35" />
                     </HBox>
                 </VBox>
 
                 <HBox spacing="8">
-                    <Button text="Registrar" onAction="#handleRegistrarEquipo"
-                            style="-fx-background-color: #16a34a; -fx-text-fill: white; -fx-font-weight: bold;" HBox.hgrow="ALWAYS" maxWidth="Infinity"/>
-                    <Button text="Actualizar" onAction="#handleActualizarEquipo"
-                            style="-fx-background-color: #2563eb; -fx-text-fill: white; -fx-font-weight: bold;" HBox.hgrow="ALWAYS" maxWidth="Infinity"/>
-                    <Button text="Limpiar" onAction="#handleLimpiarFormulario" HBox.hgrow="ALWAYS" maxWidth="Infinity"/>
+                    <Button maxWidth="Infinity" onAction="#handleRegistrarEquipo" style="-fx-background-color: #16a34a; -fx-text-fill: white; -fx-font-weight: bold;" text="Registrar" HBox.hgrow="ALWAYS" />
+                    <Button maxWidth="Infinity" onAction="#handleActualizarEquipo" style="-fx-background-color: #2563eb; -fx-text-fill: white; -fx-font-weight: bold;" text="Actualizar" HBox.hgrow="ALWAYS" />
+                    <Button maxWidth="Infinity" onAction="#handleLimpiarFormulario" text="Limpiar" HBox.hgrow="ALWAYS" />
                 </HBox>
 
-                <Separator/>
+                <Separator />
 
                 <!-- REGISTRO RÁPIDO DE ENCARGADO (C4) -->
-                <TitledPane text="Nuevo Encargado de Mantenimiento" expanded="false">
+                <TitledPane expanded="false" text="Nuevo Encargado de Mantenimiento">
                     <VBox spacing="6">
-                        <TextField fx:id="txtRutEnc" promptText="RUT (ej: 18.123.456-7)"/>
-                        <TextField fx:id="txtNombreEnc" promptText="Nombre completo"/>
-                        <TextField fx:id="txtTelefonoEnc" promptText="Teléfono"/>
-                        <TextField fx:id="txtCorreoEnc" promptText="Correo electrónico"/>
-                        <Button text="Guardar Encargado" onAction="#handleRegistrarEncargado" maxWidth="Infinity"/>
+                        <TextField fx:id="txtRutEnc" promptText="RUT (ej: 18.123.456-7)" />
+                        <TextField fx:id="txtNombreEnc" promptText="Nombre completo" />
+                        <TextField fx:id="txtTelefonoEnc" promptText="Teléfono" />
+                        <TextField fx:id="txtCorreoEnc" promptText="Correo electrónico" />
+                        <Button maxWidth="Infinity" onAction="#handleRegistrarEncargado" text="Guardar Encargado" />
                     </VBox>
                 </TitledPane>
             </VBox>
@@ -134,27 +136,25 @@
     <!-- PANEL CENTRAL: TABLA DE EQUIPOS Y ACCIONES RÁPIDAS -->
     <center>
         <VBox spacing="10" style="-fx-padding: 15;">
-            <HBox spacing="10" alignment="CENTER_LEFT">
-                <Label text="Inventario de Equipos" style="-fx-font-size: 16px; -fx-font-weight: bold;"/>
-                <Region HBox.hgrow="ALWAYS"/>
-                <Label text="Cambiar estado seleccionado:"/>
-                <ComboBox fx:id="cbNuevoEstado" prefWidth="170"/>
-                <Button text="Aplicar Estado" onAction="#handleCambiarEstado"
-                        style="-fx-background-color: #d97706; -fx-text-fill: white; -fx-font-weight: bold;"/>
-                <Button text="Eliminar" onAction="#handleEliminarEquipo"
-                        style="-fx-background-color: #dc2626; -fx-text-fill: white; -fx-font-weight: bold;"/>
+            <HBox alignment="CENTER_LEFT" spacing="10">
+                <Label style="-fx-font-size: 16px; -fx-font-weight: bold;" text="Inventario de Equipos" />
+                <Region HBox.hgrow="ALWAYS" />
+                <Label text="Cambiar estado seleccionado:" />
+                <ComboBox fx:id="cbNuevoEstado" prefWidth="170" />
+                <Button onAction="#handleCambiarEstado" style="-fx-background-color: #d97706; -fx-text-fill: white; -fx-font-weight: bold;" text="Aplicar Estado" />
+                <Button onAction="#handleEliminarEquipo" style="-fx-background-color: #dc2626; -fx-text-fill: white; -fx-font-weight: bold;" text="Eliminar" />
             </HBox>
 
             <TableView fx:id="tablaEquipos" VBox.vgrow="ALWAYS">
                 <columns>
-                    <TableColumn fx:id="colCodigo" text="Código" prefWidth="90"/>
-                    <TableColumn fx:id="colCategoria" text="Tipo" prefWidth="110"/>
-                    <TableColumn fx:id="colMarca" text="Marca" prefWidth="110"/>
-                    <TableColumn fx:id="colModelo" text="Modelo" prefWidth="120"/>
-                    <TableColumn fx:id="colDetalle" text="Detalle Técnico" prefWidth="190"/>
-                    <TableColumn fx:id="colEstado" text="Estado" prefWidth="125"/>
-                    <TableColumn fx:id="colEncargado" text="Encargado" prefWidth="150"/>
-                    <TableColumn fx:id="colCosto" text="Costo Mant. ($)" prefWidth="115"/>
+                    <TableColumn fx:id="colCodigo" prefWidth="90" text="Código" />
+                    <TableColumn fx:id="colCategoria" prefWidth="110" text="Tipo" />
+                    <TableColumn fx:id="colMarca" prefWidth="110" text="Marca" />
+                    <TableColumn fx:id="colModelo" prefWidth="120" text="Modelo" />
+                    <TableColumn fx:id="colDetalle" prefWidth="190" text="Detalle Técnico" />
+                    <TableColumn fx:id="colEstado" prefWidth="125" text="Estado" />
+                    <TableColumn fx:id="colEncargado" prefWidth="150" text="Encargado" />
+                    <TableColumn fx:id="colCosto" prefWidth="115" text="Costo Mant. ($)" />
                 </columns>
             </TableView>
         </VBox>
