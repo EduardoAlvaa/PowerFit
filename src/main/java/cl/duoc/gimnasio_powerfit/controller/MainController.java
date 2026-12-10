@@ -11,6 +11,7 @@ import javafx.scene.layout.VBox;
 
 import java.sql.SQLException;
 import java.time.LocalDate;
+import java.util.List;
 
 public class MainController {
     @FXML private VBox boxCardio;
@@ -312,6 +313,19 @@ public class MainController {
         } catch (NumberFormatException e) {
             lblMensaje.setText("ID de transporte no válido");
         } catch (Exception ex){
+            lblMensaje.setText(ex.getMessage());
+        }
+    }
+
+    @FXML protected void buscarEquipo() {
+        if (cbNuevoEstado.getValue() == null) {
+            lblMensaje.setText("Ingrese un nuevo estado para buscar Equipo");
+            return;
+        }
+        String nuevoEstado = cbNuevoEstado.getValue();
+        try {
+            List<EquipoGimnasio> eq = new EquipoGimnasioRepository.buscar(nuevoEstado);
+        } catch (SQLException ex) {
             lblMensaje.setText(ex.getMessage());
         }
     }
