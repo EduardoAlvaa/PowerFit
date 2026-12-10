@@ -12,6 +12,7 @@ import javafx.scene.layout.VBox;
 import java.sql.SQLException;
 import java.time.LocalDate;
 import java.util.List;
+import java.util.stream.Collectors;
 
 public class MainController {
     @FXML private VBox boxCardio;
@@ -291,7 +292,7 @@ public class MainController {
         } catch (NumberFormatException e) {
             lblMensaje.setText("Ingrese valores numéricos válidos");
         } catch (Exception ex) {
-            lblMensaje.setText(ex.getMessage());
+            mostrarMensaje( ex.getMessage() );
         }
     }
 
@@ -313,7 +314,7 @@ public class MainController {
         } catch (NumberFormatException e) {
             lblMensaje.setText("ID de transporte no válido");
         } catch (Exception ex){
-            lblMensaje.setText(ex.getMessage());
+            mostrarMensaje( ex.getMessage() );
         }
     }
 
@@ -322,12 +323,52 @@ public class MainController {
             lblMensaje.setText("Ingrese un nuevo estado para buscar Equipo");
             return;
         }
+
         String nuevoEstado = cbNuevoEstado.getValue();
         try {
-            List<EquipoGimnasio> eq = new EquipoGimnasioRepository.buscar(nuevoEstado);
-        } catch (SQLException ex) {
-            lblMensaje.setText(ex.getMessage());
+            EquipoGimnasioRepository repository = new EquipoGimnasioRepository();
+            List<EquipoGimnasio> eq = repository.obtenerTodos().stream().filter(ex -> ex.getEstado() != null && ex.getEstado().equalsIgnoreCase(nuevoEstado)).collect(Collectors.toList());
+            if(eq.isEmpty()){
+                mostrarMensaje("EQUIPO GIMNASIO NO EXISTE");
+                return;
+            }
+
+            txtCodigo.setText( String.valueOf(eq.get(0).getCodigoEquipo()) );
+            txtMarca.setText( String.valueOf(eq.get(0).getMarca()) );
+            txtModelo.setText( String.valueOf(eq.get(0).getModelo()) );
+            dpFecha.setValue( LocalDate.parse(eq.get(0).getCodigoEquipo()) );
+            txtPesoEquipo.setText( String.valueOf(eq.get(0).getCodigoEquipo()) );
+            cbEstado.setValue( String.valueOf(eq.get(0).getEstado()) );
+            if (eq instanceof Cardiovascular eqc){
+                cbCategoria.setValue("CARDIOVASCULAR");
+                txtVelocidadMax.setText( String.valueOf(eqc.getVelocidadMaxima()) );
+                cbTipoCardio.setValue( String.valueOf(eqc.getTipoCardio()) );
+            }else if (eq instanceof Musculacion eqm){
+                cbCategoria.setValue("MUSCULACION");
+                txtPesoEquipo.setText( String.valueOf(eqm.getPesoMaximoSoportado()) );
+                cbTipoResistencia.setValue( String.valueOf(eqm.getTipoResistencia()) );
+            }else if (eq instanceof PesaLibre eqp){
+                cbCategoria.setValue("PESA LIBRE");
+                txtPesoPesa.setText( String.valueOf(eqp.getPesoPesa()) );
+                cbTipoPesa.setValue( String.valueOf(eqp.getTipoPesa()));
+            }
+            List<EncargadoMantenimiento> em = repository.obtenerEncargados();
+            if(em.isEmpty()){
+                mostrarMensaje("ENCARGADO MANTENIMIENTO NO EXISTE");
+                return;
+            }
+        } catch (Exception ex) {
+            mostrarMensaje(ex.getMessage());
         }
+
+    }
+
+    @FXML protected void listarTodoEquipoGimnasio(){
+        cargarTabla();
+    }
+
+    @FXML protected void limpiar(){
+        limpiarFormulario();
     }
 
 }
