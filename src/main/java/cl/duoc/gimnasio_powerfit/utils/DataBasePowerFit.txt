@@ -1,0 +1,64 @@
+DROP DATABASE IF EXISTS powerfit_db;
+CREATE DATABASE powerfit_db CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+USE powerfit_db;
+
+-- 1. Tabla Entidad Relacionada: Encargado de mantenimiento (C4)
+CREATE TABLE encargado_mantenimiento (
+    rut VARCHAR(12) PRIMARY KEY,
+    nombre_completo VARCHAR(100) NOT NULL,
+    telefono VARCHAR(15) NOT NULL,
+    correo_electronico VARCHAR(100) NOT NULL
+) ENGINE=InnoDB;
+
+-- 2. Tabla Única de Equipos (C1, C5, C6)
+CREATE TABLE equipo (
+    -- Datos comunes
+    codigo_equipo VARCHAR(8) PRIMARY KEY,
+    marca VARCHAR(50) NOT NULL,
+    modelo VARCHAR(50) NOT NULL,
+    anio_adquisicion INT NOT NULL,
+    peso_equipo DOUBLE NOT NULL,
+    estado VARCHAR(30) NOT NULL,
+    tipo_equipo VARCHAR(20) NOT NULL, -- 'Cardiovascular', 'Musculación' o 'Pesas libres'
+    costo_mantenimiento INT NOT NULL,
+    
+    -- Datos propios: Cardiovascular (NULL si no es de este tipo)
+    velocidad_maxima DOUBLE NULL,
+    tipo_cardio VARCHAR(30) NULL,
+    
+    -- Datos propios: Musculación (NULL si no es de este tipo)
+    peso_max_soportado DOUBLE NULL,
+    tipo_resistencia VARCHAR(20) NULL,
+    
+    -- Datos propios: Pesas libres (NULL si no es de este tipo)
+    peso_pesa DOUBLE NULL,
+    tipo_pesa VARCHAR(20) NULL,
+    
+    -- Relación con Encargado (FK)
+    rut_encargado VARCHAR(12) NOT NULL,
+    CONSTRAINT fk_equipo_encargado 
+        FOREIGN KEY (rut_encargado) 
+        REFERENCES encargado_mantenimiento(rut)
+        ON UPDATE CASCADE 
+        ON DELETE RESTRICT
+) ENGINE=InnoDB;
+
+
+-- DATOS DE PRUEBA
+
+
+INSERT INTO encargado_mantenimiento (rut, nombre_completo, telefono, correo_electronico) VALUES 
+('18456789-2', 'Carlos Mendoza', '987654321', 'cmendoza@powerfit.cl'),
+('19234567-K', 'Valeria Soto', '912345678', 'vsoto@powerfit.cl');
+
+-- Cardiovascular (Caminadora: $20.000 + $10.000 = $30.000)
+INSERT INTO equipo VALUES 
+('GYM12345', 'LifeFitness', 'T5', 2023, 155.0, 'Disponible', 'Cardiovascular', 30000, 20.0, 'Caminadora', NULL, NULL, NULL, NULL, '18456789-2');
+
+-- Musculación (Placas: $15.000 + $5.000 = $20.000)
+INSERT INTO equipo VALUES 
+('GYM67890', 'Technogym', 'Leg Press', 2022, 320.5, 'En mantenimiento', 'Musculación', 20000, NULL, NULL, 250.0, 'Placas', NULL, NULL, '18456789-2');
+
+-- Pesas libres (> 30kg: $5.000 + $3.000 = $8.000)
+INSERT INTO equipo VALUES 
+('GYM11223', 'Rogue', 'Power Bar', 2024, 35.0, 'Registrado', 'Pesas libres', 8000, NULL, NULL, NULL, NULL, 35.0, 'Barra', '19234567-K');
