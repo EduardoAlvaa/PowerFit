@@ -1,7 +1,11 @@
 package cl.duoc.gimnasio_powerfit.repository;
 
 import cl.duoc.gimnasio_powerfit.dao.EquipoGimnasioDAO;
-import cl.duoc.gimnasio_powerfit.model.*;
+import cl.duoc.gimnasio_powerfit.model.Cardiovascular;
+import cl.duoc.gimnasio_powerfit.model.EncargadoMantenimiento;
+import cl.duoc.gimnasio_powerfit.model.EquipoGimnasio;
+import cl.duoc.gimnasio_powerfit.model.Musculacion;
+import cl.duoc.gimnasio_powerfit.model.PesaLibre;
 
 import java.sql.SQLException;
 import java.util.List;

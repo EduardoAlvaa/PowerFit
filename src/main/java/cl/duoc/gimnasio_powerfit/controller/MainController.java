@@ -4,6 +4,7 @@ import cl.duoc.gimnasio_powerfit.model.*;
 import cl.duoc.gimnasio_powerfit.repository.EquipoGimnasioRepository;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
+import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
@@ -46,7 +47,7 @@ public class MainController {
     @FXML private TableColumn<EquipoGimnasio, String> colModelo;
     @FXML private TableColumn<EquipoGimnasio, String> colDetalle;
     @FXML private TableColumn<EquipoGimnasio, String> colEstado;
-    @FXML private TableColumn<EquipoGimnasio, Boolean> colEncargado;
+    @FXML private TableColumn<EquipoGimnasio, String> colEncargado;
     @FXML private TableColumn<EquipoGimnasio, Double> colCosto;
     @FXML private Label lblMensaje;
 
@@ -54,22 +55,28 @@ public class MainController {
     public void initialize(){
         cargarTabla();
         cbCategoria.getItems().addAll("CARDIOVASCULAR", "MUSCULACION", "PESA LIBRE");
+        cbTipoCardio.getItems().addAll("caminadora", "bicicleta estatica", "bicicleta eliptica");
+        cbTipoResistencia.getItems().addAll("discos", "placas");
+        cbTipoPesa.getItems().addAll("mancuerda", "barra", "kettlebell");
+        String[] estados = {"Registrado", "Disponible", "En revisión", "En mantenimiento", "Fuera de servicio", "Reparado"};
+        cbEstado.getItems().addAll(estados);
+        cbNuevoEstado.getItems().addAll(estados);
         boxCardio.setDisable(true);
         boxMusculacion.setDisable(true);
         boxPesasLibres.setDisable(true);
-        cbEstado.getItems().addAll("Registrado", "Disponible", "En revisión", "En mantenimiento", "Fuera de servicio", "Reparado");
-        cbEncargado.getItems().addAll();
+        try {
+            cbEncargado.getItems().addAll(new EquipoGimnasioRepository().obtenerEncargados());
+        } catch (SQLException ex) {
+            mostrarMensaje(ex.getMessage());
+        }
         cbCategoria.setOnAction( event -> {
             String tipo = cbCategoria.getValue();
             boxCardio.setDisable(true);
             boxMusculacion.setDisable(true);
             boxPesasLibres.setDisable(true);
             txtVelocidadMax.clear();
-            cbTipoCardio.getItems().addAll("caminadora", "bicicleta estatica", "bicicleta eliptica");
             txtPesoMaxSoportado.clear();
-            cbTipoResistencia.getItems().addAll("discos", "placas");
             txtPesoPesa.clear();
-            cbTipoPesa.getItems().addAll("mancuerda", "barra", "kettlebell");
             if ("CARDIOVASCULAR".equals(tipo)){
                 boxCardio.setDisable(false);
             } else if ("MUSUCLACION".equals(tipo)){
@@ -77,7 +84,6 @@ public class MainController {
             } else if ("PESA LIBRE".equals(tipo)){
                 boxPesasLibres.setDisable(false);
             }
-            cbNuevoEstado.getItems().addAll("Registrado", "Disponible", "En revisión", "En mantenimiento", "Fuera de servicio", "Reparado");
         });
     }
 
@@ -163,7 +169,7 @@ public class MainController {
                 }
                 double velocidadMaxima = Double.parseDouble(txtVelocidadMax.getText());
                 String tipoCardio = String.valueOf(cbTipoCardio.isPressed());
-                if ((velocidadMaxima < 1) & (velocidadMaxima >=25)) {
+                if (velocidadMaxima < 1 || velocidadMaxima >=25) {
                     lblMensaje.setText("La velocidad maxima debe estar entre 1 y 25 km/h");
                     return;
                 }
@@ -175,7 +181,7 @@ public class MainController {
                 }
                 double pesoMaxSoportado = Double.parseDouble(txtPesoMaxSoportado.getText());
                 String tipoResistencia = String.valueOf(cbTipoResistencia.isPressed());
-                if ((pesoMaxSoportado < 10) & (pesoMaxSoportado > 500)) {
+                if (pesoMaxSoportado < 10 || pesoMaxSoportado > 500) {
                     lblMensaje.setText("El peso maximo soportado debe estar entre 10 y 500 kg");
                     return;
                 }
@@ -186,8 +192,8 @@ public class MainController {
                     return;
                 }
                 double pesoPesa = Double.parseDouble(txtPesoPesa.getText());
-                String tipoPesa = String.valueOf(cbTipoPesa.isPressed());
-                if ((pesoPesa < 1) & (pesoPesa > 100)) {
+                String tipoPesa = String.valueOf(cbTipoPesa.getValue());
+                if (pesoPesa < 1 || pesoPesa > 100) {
                     lblMensaje.setText("El peso de la pesa debe estar entre 1 y 100kg");
                     return;
                 }
@@ -196,18 +202,10 @@ public class MainController {
                 lblMensaje.setText("Categoria no válida");
                 return;
             }
-            try {
-                new EquipoGimnasioRepository().registrarEncargado(encargado);
-                mostrarMensaje("ENCARGADO REGISTRADO");
-            } catch (IllegalAccessException | IllegalStateException ex) {
-                lblMensaje.setText(ex.getMessage());
-            }
-            try {
-                new EquipoGimnasioRepository().registrarEquipo(equipoGimnasio);
-                mostrarMensaje("EQUIPO GIMNASIO REGISTRADO");
-            } catch (IllegalAccessException | IllegalStateException ex) {
-                lblMensaje.setText(ex.getMessage());
-            }
+            new EquipoGimnasioRepository().registrarEquipo(equipoGimnasio);
+            mostrarMensaje("EQUIPO GIMNASIO REGISTRADO");
+            cargarTabla();
+            limpiarFormulario();
         } catch (NumberFormatException e) {
             lblMensaje.setText("Ingrese valores numéricos válidos");
         } catch (Exception ex) {
@@ -244,7 +242,7 @@ public class MainController {
                 }
                 double velocidadMaxima = Double.parseDouble(txtVelocidadMax.getText());
                 String tipoCardio = String.valueOf(cbTipoCardio.isPressed());
-                if ((velocidadMaxima < 1) & (velocidadMaxima >=25)) {
+                if (velocidadMaxima < 1 || velocidadMaxima >=25) {
                     lblMensaje.setText("La velocidad maxima debe estar entre 1 y 25 km/h");
                     return;
                 }
@@ -256,7 +254,7 @@ public class MainController {
                 }
                 double pesoMaxSoportado = Double.parseDouble(txtPesoMaxSoportado.getText());
                 String tipoResistencia = String.valueOf(cbTipoResistencia.isPressed());
-                if ((pesoMaxSoportado < 10) & (pesoMaxSoportado > 500)) {
+                if (pesoMaxSoportado < 10 || pesoMaxSoportado > 500) {
                     lblMensaje.setText("El peso maximo soportado debe estar entre 10 y 500 kg");
                     return;
                 }
@@ -267,8 +265,8 @@ public class MainController {
                     return;
                 }
                 double pesoPesa = Double.parseDouble(txtPesoPesa.getText());
-                String tipoPesa = String.valueOf(cbTipoPesa.isPressed());
-                if ((pesoPesa < 1) & (pesoPesa > 100)) {
+                String tipoPesa = String.valueOf(cbTipoPesa.getValue());
+                if (pesoPesa < 1 || pesoPesa > 100) {
                     lblMensaje.setText("El peso de la pesa debe estar entre 1 y 100kg");
                     return;
                 }
@@ -277,18 +275,9 @@ public class MainController {
                 lblMensaje.setText("Categoria no válida");
                 return;
             }
-            try {
-                new EquipoGimnasioRepository().cambiarEstadoEquipo(equipoGimnasio, estado);
-                mostrarMensaje("ESTADO EQUIPO ACTULIZADO");
-            } catch (IllegalAccessException | IllegalStateException ex) {
-                lblMensaje.setText(ex.getMessage());
-            }
-            try {
-                new EquipoGimnasioRepository().actualizarEquipo(equipoGimnasio);
-                mostrarMensaje("EQUIPO GIMNASIO REGISTRADO");
-            } catch (IllegalAccessException | IllegalStateException ex) {
-                lblMensaje.setText(ex.getMessage());
-            }
+            new EquipoGimnasioRepository().actualizarEquipo(equipoGimnasio);
+            mostrarMensaje("EQUIPO GIMNASIO ACTUALIZADO");
+            cargarTabla();
         } catch (NumberFormatException e) {
             lblMensaje.setText("Ingrese valores numéricos válidos");
         } catch (Exception ex) {
@@ -296,7 +285,28 @@ public class MainController {
         }
     }
 
-    @FXML protected void eliminarEquipo(){
+    public void handleCambiarEstado(ActionEvent actionEvent) {
+        try{
+            EquipoGimnasio equipoSeleccionado = tablaEquipos.getSelectionModel().getSelectedItem();
+            if (equipoSeleccionado == null || cbEstado.getValue() == null || cbEncargado.getValue() == null) {
+                lblMensaje.setText("Complete todos los campos obligatorios");
+                return;
+            }
+
+            String estado = cbEstado.getValue();
+            EncargadoMantenimiento encargado = cbEncargado.getValue();
+
+            equipoSeleccionado.setEstado(estado);
+            equipoSeleccionado.setEncargado(encargado);
+
+            new EquipoGimnasioRepository().actualizarEquipo(equipoSeleccionado);
+            cargarTabla();
+        } catch (Exception ex) {
+            mostrarMensaje( ex.getMessage() );
+        }
+    }
+
+    @FXML protected void handleEliminarEquipo(ActionEvent actionEvent){
         try {
             if (txtCodigo.getText().isBlank() || txtMarca.getText().isBlank() || txtModelo.getText().isBlank() || dpFecha.getValue() == null || txtPesoEquipo.getText().isBlank() || cbEstado.getValue() == null || cbEncargado.getValue() == null || cbCategoria.getValue() == null) {
                 lblMensaje.setText("Complete todos los campos obligatorios");
@@ -328,29 +338,30 @@ public class MainController {
         try {
             EquipoGimnasioRepository repository = new EquipoGimnasioRepository();
             List<EquipoGimnasio> eq = repository.obtenerTodos().stream().filter(ex -> ex.getEstado() != null && ex.getEstado().equalsIgnoreCase(nuevoEstado)).collect(Collectors.toList());
-            if(eq.isEmpty()){
+            if(eq.isEmpty()) {
                 mostrarMensaje("EQUIPO GIMNASIO NO EXISTE");
                 return;
             }
 
-            txtCodigo.setText( String.valueOf(eq.get(0).getCodigoEquipo()) );
-            txtMarca.setText( String.valueOf(eq.get(0).getMarca()) );
-            txtModelo.setText( String.valueOf(eq.get(0).getModelo()) );
-            dpFecha.setValue( LocalDate.parse(eq.get(0).getCodigoEquipo()) );
-            txtPesoEquipo.setText( String.valueOf(eq.get(0).getCodigoEquipo()) );
-            cbEstado.setValue( String.valueOf(eq.get(0).getEstado()) );
-            if (eq instanceof Cardiovascular eqc){
+            EquipoGimnasio e = eq.get(0);
+            txtCodigo.setText( String.valueOf(e.getCodigoEquipo()) );
+            txtMarca.setText( String.valueOf(e.getMarca()) );
+            txtModelo.setText( String.valueOf(e.getModelo()) );
+            dpFecha.setValue( LocalDate.parse(e.getCodigoEquipo()) );
+            txtPesoEquipo.setText( String.valueOf(e.getCodigoEquipo()) );
+            cbEstado.setValue( String.valueOf(e.getEstado()) );
+            if (e instanceof Cardiovascular c){
                 cbCategoria.setValue("CARDIOVASCULAR");
-                txtVelocidadMax.setText( String.valueOf(eqc.getVelocidadMaxima()) );
-                cbTipoCardio.setValue( String.valueOf(eqc.getTipoCardio()) );
-            }else if (eq instanceof Musculacion eqm){
+                txtVelocidadMax.setText( String.valueOf(c.getVelocidadMaxima()) );
+                cbTipoCardio.setValue( String.valueOf(c.getTipoCardio()) );
+            }else if (e instanceof Musculacion m){
                 cbCategoria.setValue("MUSCULACION");
-                txtPesoEquipo.setText( String.valueOf(eqm.getPesoMaximoSoportado()) );
-                cbTipoResistencia.setValue( String.valueOf(eqm.getTipoResistencia()) );
-            }else if (eq instanceof PesaLibre eqp){
+                txtPesoEquipo.setText( String.valueOf(m.getPesoMaximoSoportado()) );
+                cbTipoResistencia.setValue( String.valueOf(m.getTipoResistencia()) );
+            }else if (e instanceof PesaLibre p){
                 cbCategoria.setValue("PESA LIBRE");
-                txtPesoPesa.setText( String.valueOf(eqp.getPesoPesa()) );
-                cbTipoPesa.setValue( String.valueOf(eqp.getTipoPesa()));
+                txtPesoPesa.setText( String.valueOf(p.getPesoPesa()) );
+                cbTipoPesa.setValue( String.valueOf(p.getTipoPesa()));
             }
             List<EncargadoMantenimiento> em = repository.obtenerEncargados();
             if(em.isEmpty()){
@@ -370,5 +381,4 @@ public class MainController {
     @FXML protected void limpiar(){
         limpiarFormulario();
     }
-
 }
