@@ -4,7 +4,7 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="67ac0640-0c0d-4bd7-bc7d-490ae2c55ee8" name="Changes" comment="commit nuevo: puse el data modeler en utils para facilitar su uso" />
+    <list default="true" id="67ac0640-0c0d-4bd7-bc7d-490ae2c55ee8" name="Changes" comment="commit nuevo: puse el data modeler en utils para facilitar su uso, y cambie el workspace" />
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -175,7 +175,9 @@
     <MESSAGE value="commit nuevo: segui con el main controller con algunos errores de por medio" />
     <MESSAGE value="commit nuevo: segui con el main controller y arregle los errores de por medio" />
     <MESSAGE value="commit nuevo: puse el data modeler en utils para facilitar su uso" />
-    <option name="LAST_COMMIT_MESSAGE" value="commit nuevo: puse el data modeler en utils para facilitar su uso" />
+    <MESSAGE value="commit nuevo: puse el database para que funcione" />
+    <MESSAGE value="commit nuevo: puse el data modeler en utils para facilitar su uso, y cambie el workspace" />
+    <option name="LAST_COMMIT_MESSAGE" value="commit nuevo: puse el data modeler en utils para facilitar su uso, y cambie el workspace" />
   </component>
   <component name="XSLT-Support.FileAssociations.UIState">
     <expand />

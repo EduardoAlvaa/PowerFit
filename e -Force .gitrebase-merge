@@ -1,0 +1,36 @@
+[33ma535b9f[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mmaster[m[33m)[m HEAD@{0}: rebase (finish): returning to refs/heads/master
+[33ma535b9f[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mmaster[m[33m)[m HEAD@{1}: rebase (continue): improve: se agrega configurador para la navegacion
+[33m7c2968a[m[33m ([m[1;31morigin/master[m[33m)[m HEAD@{2}: rebase (start): checkout origin/master
+[33m00f9fc5[m HEAD@{3}: commit (merge): Merge remote-tracking branch 'origin/master'
+[33m8ce65c3[m HEAD@{4}: merge origin/master: Merge made by the 'ort' strategy.
+[33mb42a07c[m HEAD@{5}: rebase: checkout master
+[33mb42a07c[m HEAD@{6}: rebase: checkout master
+[33mb42a07c[m HEAD@{7}: rebase: checkout master
+[33mb42a07c[m HEAD@{8}: rebase: checkout master
+[33mb42a07c[m HEAD@{9}: commit: improve: se agrega configurador para la navegacion
+[33m11f2df5[m HEAD@{10}: checkout: moving from 11-configurar-pomxml to master
+[33m2c41504[m[33m ([m[1;31morigin/11-configurar-pomxml[m[33m, [m[1;32m11-configurar-pomxml[m[33m)[m HEAD@{11}: commit: config: se actualiza el archivo pom para soportar mysql
+[33m80fc92e[m HEAD@{12}: rebase (finish): returning to refs/heads/11-configurar-pomxml
+[33m80fc92e[m HEAD@{13}: rebase (pick): restore src
+[33m989b9e3[m HEAD@{14}: rebase (pick): Initial commit
+[33m11f2df5[m HEAD@{15}: rebase (start): checkout origin/11-configurar-pomxml
+[33m11f2df5[m HEAD@{16}: checkout: moving from 11-configurar-pomxml to master
+[33m3e7d825[m HEAD@{17}: checkout: moving from master to 11-configurar-pomxml
+[33m11f2df5[m HEAD@{18}: checkout: moving from 11-configurar-pomxml to master
+[33m3e7d825[m HEAD@{19}: checkout: moving from master to 11-configurar-pomxml
+[33m11f2df5[m HEAD@{20}: commit: new commit
+[33m145201e[m HEAD@{21}: checkout: moving from 11-configurar-pomxml to master
+[33m3e7d825[m HEAD@{22}: commit: restore src
+[33mb96ab42[m[33m ([m[1;31morigin/main[m[33m, [m[1;32mmain[m[33m)[m HEAD@{23}: checkout: moving from main to 11-configurar-pomxml
+[33mb96ab42[m[33m ([m[1;31morigin/main[m[33m, [m[1;32mmain[m[33m)[m HEAD@{24}: checkout: moving from 11-configurar-pomxml to main
+[33mb96ab42[m[33m ([m[1;31morigin/main[m[33m, [m[1;32mmain[m[33m)[m HEAD@{25}: checkout: moving from master to 11-configurar-pomxml
+[33m145201e[m HEAD@{26}: commit: first commit
+[33mdbdcfc5[m HEAD@{27}: checkout: moving from 11-configurar-pomxml to master
+[33mb96ab42[m[33m ([m[1;31morigin/main[m[33m, [m[1;32mmain[m[33m)[m HEAD@{28}: checkout: moving from main to 11-configurar-pomxml
+[33mb96ab42[m[33m ([m[1;31morigin/main[m[33m, [m[1;32mmain[m[33m)[m HEAD@{29}: checkout: moving from 11-configurar-pomxml to main
+[33mb96ab42[m[33m ([m[1;31morigin/main[m[33m, [m[1;32mmain[m[33m)[m HEAD@{30}: checkout: moving from main to 11-configurar-pomxml
+[33mb96ab42[m[33m ([m[1;31morigin/main[m[33m, [m[1;32mmain[m[33m)[m HEAD@{31}: checkout: moving from 11-configurar-pomxml to main
+[33mb96ab42[m[33m ([m[1;31morigin/main[m[33m, [m[1;32mmain[m[33m)[m HEAD@{32}: checkout: moving from main to 11-configurar-pomxml
+[33mb96ab42[m[33m ([m[1;31morigin/main[m[33m, [m[1;32mmain[m[33m)[m HEAD@{33}: checkout: moving from 11-configurar-pomxml to main
+[33mb96ab42[m[33m ([m[1;31morigin/main[m[33m, [m[1;32mmain[m[33m)[m HEAD@{34}: checkout: moving from master to 11-configurar-pomxml
+[33mdbdcfc5[m HEAD@{35}: commit (initial): first commit
