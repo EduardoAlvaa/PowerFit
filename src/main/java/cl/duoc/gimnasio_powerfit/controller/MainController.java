@@ -140,7 +140,7 @@ public class MainController {
 
     //CRUD:
 
-    @FXML protected void registrarEquipo() {
+    @FXML protected void handleRegistrarEquipo() {
         try {
             if (txtCodigo.getText().isBlank() || txtMarca.getText().isBlank() || txtModelo.getText().isBlank() || dpFecha.getValue() == null || txtPesoEquipo.getText().isBlank() || cbEstado.getValue() == null || cbEncargado.getValue() == null || cbCategoria.getValue() == null) {
                 lblMensaje.setText("Complete todos los campos obligatorios");
@@ -213,7 +213,36 @@ public class MainController {
         }
     }
 
-    @FXML protected void actualizarEquipo() {
+    @FXML protected void handleRegistrarEncargado() {
+        try {
+            if (txtRutEnc.getText().isBlank() || txtNombreEnc.getText().isBlank() || txtTelefonoEnc.getText().isBlank() || txtCorreoEnc.getText().isBlank()) {
+                lblMensaje.setText("Complete todos los campos del encargado");
+                return;
+            }
+
+            EncargadoMantenimiento enc = new EncargadoMantenimiento(
+                    txtRutEnc.getText().trim(),
+                    txtNombreEnc.getText().trim(),
+                    txtTelefonoEnc.getText().trim(),
+                    txtCorreoEnc.getText().trim()
+            );
+
+            new EquipoGimnasioRepository().registrarEncargado(enc);
+            mostrarMensaje("ENCARGADO ENCONTRADO");
+
+            cbEncargado.getItems().setAll(new EquipoGimnasioRepository().obtenerEncargados());
+
+            txtRutEnc.clear();
+            txtNombreEnc.clear();
+            txtTelefonoEnc.clear();
+            txtCorreoEnc.clear();
+
+        } catch (Exception ex) {
+            mostrarMensaje( ex.getMessage() );
+        }
+    }
+
+    @FXML protected void handleActualizarEquipo() {
         try {
             if (txtCodigo.getText().isBlank() || txtMarca.getText().isBlank() || txtModelo.getText().isBlank() || dpFecha.getValue() == null || txtPesoEquipo.getText().isBlank() || cbEstado.getValue() == null || cbEncargado.getValue() == null || cbCategoria.getValue() == null) {
                 lblMensaje.setText("Complete todos los campos obligatorios");
@@ -378,7 +407,7 @@ public class MainController {
         cargarTabla();
     }
 
-    @FXML protected void limpiar(){
+    @FXML protected void handleLimpiarFormulario(){
         limpiarFormulario();
     }
 }
