@@ -4,10 +4,7 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="67ac0640-0c0d-4bd7-bc7d-490ae2c55ee8" name="Changes" comment="commit nuevo: cambie parte del datamodeler">
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/cl/duoc/gimnasio_powerfit/controller/MainController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/cl/duoc/gimnasio_powerfit/controller/MainController.java" afterDir="false" />
-    </list>
+    <list default="true" id="67ac0640-0c0d-4bd7-bc7d-490ae2c55ee8" name="Changes" comment="commit nuevo: cambie parte del datamodeler" />
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -182,7 +179,8 @@
     <MESSAGE value="commit nuevo: puse el database para que funcione" />
     <MESSAGE value="commit nuevo: puse el data modeler en utils para facilitar su uso, y cambie el workspace" />
     <MESSAGE value="commit nuevo: puse el data modeler en utils para facilitar su uso, y cambie el workspace junto al datasources para ponerlos en git" />
-    <option name="LAST_COMMIT_MESSAGE" value="commit nuevo: puse el data modeler en utils para facilitar su uso, y cambie el workspace junto al datasources para ponerlos en git" />
+    <MESSAGE value="commit nuevo: cambie parte del datamodeler" />
+    <option name="LAST_COMMIT_MESSAGE" value="commit nuevo: cambie parte del datamodeler" />
   </component>
   <component name="XSLT-Support.FileAssociations.UIState">
     <expand />
