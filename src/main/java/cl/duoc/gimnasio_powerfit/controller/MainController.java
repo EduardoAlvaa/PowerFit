@@ -95,7 +95,7 @@ public class MainController {
             colModelo.setCellValueFactory(new PropertyValueFactory<>("modelo"));
             colDetalle.setCellValueFactory(new PropertyValueFactory<>("detalle"));
             colEstado.setCellValueFactory(new PropertyValueFactory<>("estado"));
-            colEncargado.setCellValueFactory(new PropertyValueFactory<>("encargado"));
+            colEncargado.setCellValueFactory(new PropertyValueFactory<>("encargadoMantenimiento"));
             colCosto.setCellValueFactory(new PropertyValueFactory<>("costo"));
 
             ObservableList<EquipoGimnasio> data = FXCollections.observableArrayList(new EquipoGimnasioRepository().obtenerTodos());

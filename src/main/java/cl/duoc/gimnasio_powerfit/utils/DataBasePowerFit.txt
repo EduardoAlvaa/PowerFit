@@ -11,15 +11,15 @@ CREATE TABLE encargado_mantenimiento (
 ) ENGINE=InnoDB;
 
 -- 2. Tabla Única de Equipos (C1, C5, C6)
-CREATE TABLE equipo (
+CREATE TABLE equipo_gimnasio (
     -- Datos comunes
     codigo_equipo VARCHAR(8) PRIMARY KEY,
     marca VARCHAR(50) NOT NULL,
     modelo VARCHAR(50) NOT NULL,
-    anio_adquisicion INT NOT NULL,
+    fecha_adquisicion DATE NOT NULL,
     peso_equipo DOUBLE NOT NULL,
     estado VARCHAR(30) NOT NULL,
-    tipo_equipo VARCHAR(20) NOT NULL, -- 'Cardiovascular', 'Musculación' o 'Pesas libres'
+    tipo_categoria VARCHAR(20) NOT NULL, -- 'Cardiovascular', 'Musculación' o 'Pesas libres'
     costo_mantenimiento INT NOT NULL,
     
     -- Datos propios: Cardiovascular (NULL si no es de este tipo)
@@ -52,13 +52,13 @@ INSERT INTO encargado_mantenimiento (rut, nombre_completo, telefono, correo_elec
 ('19234567-K', 'Valeria Soto', '912345678', 'vsoto@powerfit.cl');
 
 -- Cardiovascular (Caminadora: $20.000 + $10.000 = $30.000)
-INSERT INTO equipo VALUES 
-('GYM12345', 'LifeFitness', 'T5', 2023, 155.0, 'Disponible', 'Cardiovascular', 30000, 20.0, 'Caminadora', NULL, NULL, NULL, NULL, '18456789-2');
+INSERT INTO equipo_gimnasio VALUES
+('GYM12345', 'LifeFitness', 'T5', "2023-02-03", 155.0, 'Disponible', 'Cardiovascular', 30000, 20.0, 'Caminadora', NULL, NULL, NULL, NULL, '18456789-2');
 
 -- Musculación (Placas: $15.000 + $5.000 = $20.000)
-INSERT INTO equipo VALUES 
-('GYM67890', 'Technogym', 'Leg Press', 2022, 320.5, 'En mantenimiento', 'Musculación', 20000, NULL, NULL, 250.0, 'Placas', NULL, NULL, '18456789-2');
+INSERT INTO equipo_gimnasio VALUES
+('GYM67890', 'Technogym', 'Leg Press', "2022-03-06", 320.5, 'En mantenimiento', 'Musculación', 20000, NULL, NULL, 250.0, 'Placas', NULL, NULL, '18456789-2');
 
 -- Pesas libres (> 30kg: $5.000 + $3.000 = $8.000)
-INSERT INTO equipo VALUES 
-('GYM11223', 'Rogue', 'Power Bar', 2024, 35.0, 'Registrado', 'Pesas libres', 8000, NULL, NULL, NULL, NULL, 35.0, 'Barra', '19234567-K');
+INSERT INTO equipo_gimnasio VALUES
+('GYM11223', 'Rogue', 'Power Bar', "2024-12-02", 35.0, 'Registrado', 'Pesas libres', 8000, NULL, NULL, NULL, NULL, 35.0, 'Barra', '19234567-K');

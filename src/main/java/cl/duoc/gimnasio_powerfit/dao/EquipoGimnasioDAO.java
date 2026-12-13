@@ -79,7 +79,7 @@ public class EquipoGimnasioDAO {
                 } else if ("Musculación".equalsIgnoreCase(categoria)) {
                     lista.add(new Musculacion(
                             codigo, marca, modelo, fecha, pesoEquipo, estado, encargado,
-                            rs.getDouble("peso_maximo_soportado"),
+                            rs.getDouble("peso_max_soportado"),
                             rs.getString("tipo_resistencia")
                     ));
                 } else if ("Pesas libres".equalsIgnoreCase(categoria)) {
@@ -119,7 +119,7 @@ public class EquipoGimnasioDAO {
     public void insertar(EquipoGimnasio eq) throws SQLException {
         String sql = "INSERT INTO equipo_gimnasio (" +
                 "codigo_equipo, tipo_categoria, marca, modelo, fecha_adquisicion, peso_equipo, estado, rut_encargado, " +
-                "velocidad_maxima, tipo_cardio, peso_maximo_soportado, tipo_resistencia, peso_pesa, tipo_pesa" +
+                "velocidad_maxima, tipo_cardio, peso_max_soportado, tipo_resistencia, peso_pesa, tipo_pesa" +
                 ") VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
         try (Connection conn = Conexion.getConnection();
              PreparedStatement ps = conn.prepareStatement(sql)) {
@@ -174,7 +174,7 @@ public class EquipoGimnasioDAO {
     public void actualizarEquipo(EquipoGimnasio eq) throws SQLException {
         String sql = "UPDATE equipo_gimnasio SET " +
                 "marca = ?, modelo = ?, fecha_adquisicion = ?, peso_equipo = ?, estado = ?, rut_encargado = ?, " +
-                "velocidad_maxima = ?, tipo_cardio = ?, peso_maximo_soportado = ?, tipo_resistencia = ?, peso_pesa = ?, tipo_pesa = ? " +
+                "velocidad_maxima = ?, tipo_cardio = ?, peso_max_soportado = ?, tipo_resistencia = ?, peso_pesa = ?, tipo_pesa = ? " +
                 "WHERE codigo_equipo = ?";
         try (Connection conn = Conexion.getConnection();
              PreparedStatement ps = conn.prepareStatement(sql)) {

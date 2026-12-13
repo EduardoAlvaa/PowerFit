@@ -4,7 +4,12 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="67ac0640-0c0d-4bd7-bc7d-490ae2c55ee8" name="Changes" comment="commit nuevo: cambie parte del datamodeler" />
+    <list default="true" id="67ac0640-0c0d-4bd7-bc7d-490ae2c55ee8" name="Changes" comment="commit nuevo: cambie parte del maven y del workspace">
+      <change beforePath="$PROJECT_DIR$/.idea/dataSources.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/dataSources.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/cl/duoc/gimnasio_powerfit/controller/MainController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/cl/duoc/gimnasio_powerfit/controller/MainController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/cl/duoc/gimnasio_powerfit/utils/DataBasePowerFit.txt" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/cl/duoc/gimnasio_powerfit/utils/DataBasePowerFit.txt" afterDir="false" />
+    </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -13,6 +18,8 @@
   <component name="DatabaseLocalColorSettings">
     <colors>
       <entry key="41032c63-0039-454e-a299-69ec9b770947" value="" />
+      <entry key="571212f8-2ca9-43dd-9c0b-02eae8447468" value="" />
+      <entry key="96f53a8a-616a-41da-9ab7-b7669bae09e8" value="" />
     </colors>
   </component>
   <component name="FileTemplateManagerImpl">
@@ -52,60 +59,60 @@
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
       <entry key="MS100" value="1.0" />
-      <entry key="MS500" value="1.0002310643759125" />
-      <entry key="S2" value="1.1409752775260777" />
-      <entry key="S5" value="1.6712755026969388" />
-      <entry key="S10" value="2.385567846291278" />
-      <entry key="S30" value="4.069989508802173" />
-      <entry key="S60" value="6.038974179564318" />
-      <entry key="M2" value="10.538609990967997" />
-      <entry key="M5" value="21.640501624343763" />
-      <entry key="M10" value="30.882363024564206" />
-      <entry key="M15" value="35.9574998277474" />
-      <entry key="M30" value="44.72424502920723" />
-      <entry key="H1" value="56.92003218988554" />
-      <entry key="H2" value="100.90615117208989" />
-      <entry key="H4" value="236.1386663329228" />
-      <entry key="D1" value="820.7657603332146" />
-      <entry key="W1" value="1097.147147899303" />
+      <entry key="MS500" value="1.0000000001863214" />
+      <entry key="S2" value="1.0046902470498174" />
+      <entry key="S5" value="1.2296697909044327" />
+      <entry key="S10" value="2.1607480291617502" />
+      <entry key="S30" value="5.517366529455182" />
+      <entry key="S60" value="7.768266583419847" />
+      <entry key="M2" value="9.662150910615448" />
+      <entry key="M5" value="12.72767369498536" />
+      <entry key="M10" value="18.97583715408948" />
+      <entry key="M15" value="26.172165959440182" />
+      <entry key="M30" value="43.809590957734116" />
+      <entry key="H1" value="65.6656882354539" />
+      <entry key="H2" value="112.48818419735608" />
+      <entry key="H4" value="244.7916134232901" />
+      <entry key="D1" value="839.6862118768647" />
+      <entry key="W1" value="1127.4511166195382" />
     </decayedCancelled>
     <decayedSelected>
-      <entry key="MS100" value="3.371747880871519E-7" />
-      <entry key="MS500" value="0.05077715265324266" />
-      <entry key="S2" value="0.5410740703681283" />
-      <entry key="S5" value="1.2353027688232765" />
-      <entry key="S10" value="2.0703924260827495" />
-      <entry key="S30" value="4.448386560527998" />
-      <entry key="S60" value="6.869648726109539" />
-      <entry key="M2" value="10.590066115140317" />
-      <entry key="M5" value="17.885385554683843" />
-      <entry key="M10" value="23.252536570694442" />
-      <entry key="M15" value="25.69506420079766" />
-      <entry key="M30" value="28.68199430019391" />
-      <entry key="H1" value="32.0978377715393" />
-      <entry key="H2" value="44.406110458665985" />
-      <entry key="H4" value="78.23621778954198" />
-      <entry key="D1" value="200.53418698328684" />
-      <entry key="W1" value="250.85177904236434" />
+      <entry key="MS100" value="0.0" />
+      <entry key="MS500" value="0.0" />
+      <entry key="S2" value="9.0533E-320" />
+      <entry key="S5" value="3.8122978266479E-128" />
+      <entry key="S10" value="3.6371346018974874E-64" />
+      <entry key="S30" value="2.4913691808510915E-21" />
+      <entry key="S60" value="1.6257445778068026E-10" />
+      <entry key="M2" value="5.151783020691375E-5" />
+      <entry key="M5" value="0.13406699138684716" />
+      <entry key="M10" value="2.013177715819553" />
+      <entry key="M15" value="5.02872121224275" />
+      <entry key="M30" value="12.688587277662736" />
+      <entry key="H1" value="21.349010006480896" />
+      <entry key="H2" value="36.21543586252968" />
+      <entry key="H4" value="70.65344422414867" />
+      <entry key="D1" value="197.15569963091843" />
+      <entry key="W1" value="250.2436295217787" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="4.256419882528299E-5" />
-      <entry key="MS500" value="0.13551964432477073" />
-      <entry key="S2" value="0.9404623166396804" />
-      <entry key="S5" value="2.294773866698599" />
-      <entry key="S10" value="3.9527689836643534" />
-      <entry key="S30" value="8.16161091889244" />
-      <entry key="S60" value="12.639301086234068" />
-      <entry key="M2" value="20.91844274703728" />
-      <entry key="M5" value="39.37457313296021" />
-      <entry key="M10" value="54.03299042601451" />
-      <entry key="M15" value="61.57646748635208" />
-      <entry key="M30" value="73.36306988816776" />
-      <entry key="H1" value="88.993081566167" />
-      <entry key="H2" value="145.2929596678203" />
-      <entry key="H4" value="314.3541632979591" />
-      <entry key="D1" value="1021.2881615584821" />
-      <entry key="W1" value="1347.9966660335513" />
+      <entry key="MS100" value="0.9395227492140118" />
+      <entry key="MS500" value="0.9876008616298947" />
+      <entry key="S2" value="1.0015642904315953" />
+      <entry key="S5" value="1.2281672525542346" />
+      <entry key="S10" value="2.159380248941576" />
+      <entry key="S30" value="5.516012586054998" />
+      <entry key="S60" value="7.767251686299597" />
+      <entry key="M2" value="9.66153767354469" />
+      <entry key="M5" value="12.860134942790424" />
+      <entry key="M10" value="20.979369313087616" />
+      <entry key="M15" value="31.18493928050233" />
+      <entry key="M30" value="56.47799198455624" />
+      <entry key="H1" value="86.99741610281963" />
+      <entry key="H2" value="148.68739672351833" />
+      <entry key="H4" value="315.42607986955676" />
+      <entry key="D1" value="1036.8302763793915" />
+      <entry key="W1" value="1377.6924837715167" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -117,38 +124,38 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent"><![CDATA[{
-  "keyToString": {
-    "Application.App.executor": "Run",
-    "Application.Launcher.executor": "Run",
-    "Maven.PowerFit_Examen [org.openjfx:javafx-maven-plugin:0.0.8:run].executor": "Run",
-    "ModuleVcsDetector.initialDetectionPerformed": "true",
-    "RunOnceActivity.ShowReadmeOnStart": "true",
-    "RunOnceActivity.git.unshallow": "true",
-    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
-    "codeWithMe.voiceChat.enabledByDefault": "false",
-    "git-widget-placeholder": "master",
-    "ignore.virus.scanning.warn.message": "true",
-    "kotlin-language-version-configured": "true",
-    "last_opened_file_path": "C:/Users/garce/OneDrive/Escritorio/Universidad/Desarrollo Orientado a Objetos/Gimnasio_PowerFit",
-    "node.js.detected.package.eslint": "true",
-    "node.js.detected.package.jshint": "true",
-    "node.js.selected.package.eslint": "(autodetect)",
-    "node.js.selected.package.jshint": "",
-    "node.js.selected.package.tslint": "(autodetect)",
-    "nodejs_package_manager_path": "npm",
-    "project.structure.last.edited": "SDKs",
-    "project.structure.proportion": "0.0",
-    "project.structure.side.proportion": "0.2",
-    "settings.editor.selected.configurable": "org.jetbrains.plugins.github.ui.GithubSettingsConfigurable"
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;Application.App.executor&quot;: &quot;Run&quot;,
+    &quot;Application.Launcher.executor&quot;: &quot;Run&quot;,
+    &quot;Maven.PowerFit_Examen [org.openjfx:javafx-maven-plugin:0.0.8:run].executor&quot;: &quot;Run&quot;,
+    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
+    &quot;codeWithMe.voiceChat.enabledByDefault&quot;: &quot;false&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;master&quot;,
+    &quot;ignore.virus.scanning.warn.message&quot;: &quot;true&quot;,
+    &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
+    &quot;last_opened_file_path&quot;: &quot;C:/Users/garce/OneDrive/Escritorio/Universidad/Desarrollo Orientado a Objetos/Gimnasio_PowerFit&quot;,
+    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.jshint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;node.js.selected.package.jshint&quot;: &quot;&quot;,
+    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;project.structure.last.edited&quot;: &quot;SDKs&quot;,
+    &quot;project.structure.proportion&quot;: &quot;0.0&quot;,
+    &quot;project.structure.side.proportion&quot;: &quot;0.2&quot;,
+    &quot;settings.editor.selected.configurable&quot;: &quot;org.jetbrains.plugins.github.ui.GithubSettingsConfigurable&quot;
   },
-  "keyToStringList": {
-    "DatabaseDriversLRU": [
-      "mysql",
-      "mariadb"
+  &quot;keyToStringList&quot;: {
+    &quot;DatabaseDriversLRU&quot;: [
+      &quot;mysql&quot;,
+      &quot;mariadb&quot;
     ]
   }
-}]]></component>
+}</component>
   <component name="SharedIndexes">
     <attachedChunks>
       <set>
@@ -180,7 +187,8 @@
     <MESSAGE value="commit nuevo: puse el data modeler en utils para facilitar su uso, y cambie el workspace" />
     <MESSAGE value="commit nuevo: puse el data modeler en utils para facilitar su uso, y cambie el workspace junto al datasources para ponerlos en git" />
     <MESSAGE value="commit nuevo: cambie parte del datamodeler" />
-    <option name="LAST_COMMIT_MESSAGE" value="commit nuevo: cambie parte del datamodeler" />
+    <MESSAGE value="commit nuevo: cambie parte del maven y del workspace" />
+    <option name="LAST_COMMIT_MESSAGE" value="commit nuevo: cambie parte del maven y del workspace" />
   </component>
   <component name="XSLT-Support.FileAssociations.UIState">
     <expand />
